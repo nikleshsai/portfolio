@@ -2058,7 +2058,7 @@ const HeroDotsPortrait: React.FC<{ imageSrc: string }> = ({ imageSrc }) => {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute top-14 right-0 bottom-0 z-[5] w-full opacity-35 md:w-[54%] md:opacity-95 lg:w-[48%]"
+      className="pointer-events-none absolute top-14 right-0 z-[5] h-[40vh] w-full opacity-90 md:bottom-0 md:h-auto md:w-[54%] md:opacity-95 lg:w-[48%]"
     >
       {/* Dark radial backdrop behind dots so the color dot portrait stands out crisply */}
       <div
@@ -2134,7 +2134,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
           Choose your viewer profile to tailor {PROFILE_INFO.fullName}&apos;s portfolio
         </p>
 
-        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+        <div className="mx-auto grid max-w-2xl grid-cols-3 gap-3 sm:gap-8">
           {roles.map((role, index) => {
             const profile = VISITOR_PROFILES[role];
             const Icon = profile.icon;
@@ -2151,12 +2151,12 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
                 className="group flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141414]"
               >
                 <div
-                  className={`relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-md border-2 border-transparent bg-gradient-to-br ${profile.avatarBg} shadow-2xl transition-all duration-200 group-hover:border-white sm:h-36 sm:w-36`}
+                  className={`relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-md border-2 border-transparent bg-gradient-to-br ${profile.avatarBg} shadow-2xl transition-all duration-200 group-hover:border-white sm:h-36 sm:w-36`}
                 >
                   {/* Classic Netflix smiling avatar eyes + icon accent */}
-                  <div className="flex flex-col items-center gap-2 text-white">
-                    <Icon className="h-12 w-12 drop-shadow-md transition-transform duration-300 group-hover:scale-110" />
-                    <div className="flex items-center gap-3 opacity-80">
+                  <div className="flex flex-col items-center gap-1.5 text-white sm:gap-2">
+                    <Icon className="h-9 w-9 drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12" />
+                    <div className="flex items-center gap-2.5 opacity-80 sm:gap-3">
                       <span className="h-1.5 w-1.5 rounded-full bg-white" />
                       <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     </div>
@@ -2164,10 +2164,10 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
                   <div className="absolute inset-0 bg-black/10 opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
 
-                <span className="mt-4 text-lg font-medium text-[#B3B3B3] transition-colors group-hover:text-white">
+                <span className="mt-3 text-sm font-medium text-[#B3B3B3] transition-colors group-hover:text-white sm:mt-4 sm:text-lg">
                   {profile.label}
                 </span>
-                <span className="mt-1 text-xs text-[#737373] transition-colors group-hover:text-[#B3B3B3]">
+                <span className="mt-0.5 line-clamp-2 text-[11px] text-[#737373] transition-colors group-hover:text-[#B3B3B3] sm:mt-1 sm:text-xs">
                   {profile.subtitle}
                 </span>
               </motion.button>
@@ -2280,7 +2280,7 @@ const DetailModal: React.FC<DetailModalProps> = ({ item, onClose }) => {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/45 to-transparent" />
 
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8">
             <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span className="rounded bg-[#E50914] px-2 py-0.5 uppercase tracking-wider">
                 {item.category}
@@ -2293,7 +2293,7 @@ const DetailModal: React.FC<DetailModalProps> = ({ item, onClose }) => {
             </div>
             <h2
               id="modal-project-title"
-              className="text-3xl font-bold tracking-wide text-white sm:text-5xl"
+              className="text-2xl font-bold tracking-wide text-white sm:text-5xl"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               {item.title}
@@ -2680,7 +2680,7 @@ const CertificationsCurvedCarousel: React.FC<
       }
 
       const stageW = stageRef.current?.clientWidth ?? window.innerWidth;
-      const spacing = stageW < 640 ? 235 : stageW < 1024 ? 295 : 340;
+      const spacing = stageW < 640 ? 175 : stageW < 1024 ? 275 : 340;
       const pos = scrollPosRef.current;
 
       const nearestDot = ((Math.round(pos) % count) + count) % count;
@@ -2835,7 +2835,7 @@ const CertificationsCurvedCarousel: React.FC<
       {/* 3D Curved Carousel Stage */}
       <div
         ref={stageRef}
-        className="relative mx-auto flex h-[340px] w-full items-center justify-center sm:h-[395px] md:h-[430px]"
+        className="relative mx-auto flex h-[305px] w-full touch-pan-y items-center justify-center sm:h-[385px] md:h-[420px]"
         style={{ perspective: '1350px' }}
       >
         {items.map((cert, idx) => {
@@ -2870,7 +2870,7 @@ const CertificationsCurvedCarousel: React.FC<
                 transformStyle: 'preserve-3d',
                 willChange: 'transform, opacity',
               }}
-              className={`group absolute w-[270px] cursor-pointer overflow-hidden rounded-xl border bg-[#191919] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[350px] md:w-[410px] ${isCenter
+              className={`group absolute w-[235px] cursor-pointer overflow-hidden rounded-xl border bg-[#191919] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[340px] md:w-[400px] ${isCenter
                 ? 'border-[#E50914]/70 shadow-[0_24px_60px_rgba(0,0,0,0.85)]'
                 : 'border-white/10 hover:border-white/35'
                 }`}
@@ -2943,7 +2943,7 @@ const CertificationsCurvedCarousel: React.FC<
       </div>
 
       {/* Curved Arc Pagination Dots */}
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 px-4">
         {items.map((cert, idx) => (
           <button
             key={cert.id}
@@ -3824,7 +3824,7 @@ const ThreeDProjectShowcase: React.FC<{
 
   const { scrollYProgress: sectionScrollProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'center center'],
+    offset: ['start 92%', 'start 38%'],
   });
   const stageDepthScale = useTransform(sectionScrollProgress, [0, 0.7, 1], [0.78, 0.96, 1]);
   const stageDepthRotateX = useTransform(sectionScrollProgress, [0, 0.75, 1], [16, 3, 0]);
@@ -3881,7 +3881,7 @@ const ThreeDProjectShowcase: React.FC<{
       }
 
       const vw = stageRef.current?.clientWidth ?? window.innerWidth;
-      const radiusX = Math.min(vw * 0.34, 460);
+      const radiusX = vw < 640 ? vw * 0.36 : Math.min(vw * 0.34, 460);
       const pos = orbitPosRef.current;
       const t = timestamp / 1000;
 
@@ -4003,7 +4003,7 @@ const ThreeDProjectShowcase: React.FC<{
       {/* Full-Width 3D WebGL Sparkles + Depth-Sorted Floating Cards Stage */}
       <div
         ref={stageRef}
-        className="relative flex h-[355px] w-full items-center justify-center overflow-hidden sm:h-[395px]"
+        className="relative flex h-[325px] w-full touch-pan-y items-center justify-center overflow-hidden sm:h-[395px]"
         style={{ perspective: '1350px' }}
       >
         {/* Three.js WebGL Atmospheric Backdrop */}
@@ -4056,7 +4056,7 @@ const ThreeDProjectShowcase: React.FC<{
                 backfaceVisibility: 'hidden',
                 willChange: 'transform, opacity',
               }}
-              className={`group absolute w-[250px] cursor-pointer overflow-hidden rounded-xl border bg-[#181818] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[300px] md:w-[325px] ${isCenter
+              className={`group absolute w-[235px] cursor-pointer overflow-hidden rounded-xl border bg-[#181818] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[300px] md:w-[325px] ${isCenter
                 ? 'border-[#E50914]/80 shadow-[0_24px_70px_rgba(229,9,20,0.28)]'
                 : 'border-white/15 hover:border-white/45'
                 }`}
@@ -4145,21 +4145,33 @@ const ExperienceDepthShowcase: React.FC<{
 }> = ({ items, onSelect }) => {
   const count = items.length;
   const [activeIdx, setActiveIdx] = useState<number>(count > 1 ? 1 : 0);
+  const [isDesktopDepth, setIsDesktopDepth] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [pointerTilt, setPointerTilt] = useState<{ x: number; y: number }>({
     x: 0,
     y: 0,
   });
   const sectionRef = useRef<HTMLElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktopDepth(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'center center'],
+    offset: ['start 92%', 'start 38%'],
   });
 
-  const stageScale = useTransform(scrollYProgress, [0, 0.72, 1], [0.76, 0.96, 1]);
-  const stageRotateX = useTransform(scrollYProgress, [0, 0.78, 1], [20, 4, 0]);
-  const stageY = useTransform(scrollYProgress, [0, 1], [75, 0]);
-  const stageOpacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.15, 0.92, 1]);
+  const stageScale = useTransform(scrollYProgress, [0, 0.72, 1], [0.84, 0.97, 1]);
+  const stageRotateX = useTransform(scrollYProgress, [0, 0.78, 1], [16, 4, 0]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [48, 0]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.2, 0.92, 1]);
   const glowScale = useTransform(scrollYProgress, [0, 1], [0.55, 1.1]);
   const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.05, 0.35, 0.55]);
 
@@ -4260,7 +4272,19 @@ const ExperienceDepthShowcase: React.FC<{
         }}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setPointerTilt({ x: 0, y: 0 })}
-        className="relative z-10 flex min-h-[380px] w-full items-center justify-center py-2 sm:min-h-[405px]"
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+          const delta = endX - touchStartX.current;
+          if (Math.abs(delta) > 40) {
+            step(delta < 0 ? 1 : -1);
+          }
+          touchStartX.current = null;
+        }}
+        className="relative z-10 flex min-h-[385px] w-full touch-pan-y items-center justify-center py-2 sm:min-h-[405px]"
       >
         {/* Subtle 3D Perspective Stage Floor Grid */}
         <div
@@ -4288,18 +4312,36 @@ const ExperienceDepthShowcase: React.FC<{
           const isFocused = offset === 0;
           const isLeftWing = offset < 0;
 
-          // Distinct Z-depth coordinates sized cleanly for laptop & desktop viewports
-          const targetX = isFocused ? 0 : isLeftWing ? -285 : 285;
-          const targetY = isFocused ? pointerTilt.y * -3 : 12;
-          const targetZ = isFocused ? 55 : -130;
-          const targetScale = isFocused ? 1 : 0.78;
+          // Distinct Z-depth coordinates sized cleanly for mobile stack, laptop & desktop
+          const targetX = isFocused
+            ? 0
+            : isDesktopDepth
+              ? isLeftWing
+                ? -285
+                : 285
+              : isLeftWing
+                ? -20
+                : 20;
+          const targetY = isFocused ? pointerTilt.y * -3 : isDesktopDepth ? 12 : 10;
+          const targetZ = isFocused ? 55 : isDesktopDepth ? -130 : -90;
+          const targetScale = isFocused ? 1 : isDesktopDepth ? 0.78 : 0.9;
           const targetRotateY = isFocused
-            ? pointerTilt.x * 4.5
-            : isLeftWing
-              ? 26
-              : -26;
-          const targetRotateX = isFocused ? pointerTilt.y * -3.5 : 3;
-          const targetOpacity = isFocused ? 1 : 0.56;
+            ? isDesktopDepth
+              ? pointerTilt.x * 4.5
+              : 0
+            : isDesktopDepth
+              ? isLeftWing
+                ? 26
+                : -26
+              : isLeftWing
+                ? 8
+                : -8;
+          const targetRotateX = isFocused
+            ? isDesktopDepth
+              ? pointerTilt.y * -3.5
+              : 0
+            : 2;
+          const targetOpacity = isFocused ? 1 : isDesktopDepth ? 0.56 : 0.36;
           const targetBlur = isFocused ? 'blur(0px)' : 'blur(2px)';
 
           return (
@@ -4348,10 +4390,10 @@ const ExperienceDepthShowcase: React.FC<{
                 zIndex: isFocused ? 30 : 12,
                 transformStyle: 'preserve-3d',
               }}
-              className={`group absolute w-full max-w-[330px] cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:max-w-[385px] lg:max-w-[415px] ${
+              className={`group absolute w-[calc(100%-24px)] max-w-[355px] cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:max-w-[395px] lg:max-w-[415px] ${
                 isFocused
                   ? 'border-[#E50914]/80 bg-[#141418]/95 shadow-[0_24px_70px_rgba(229,9,20,0.3),0_14px_40px_rgba(0,0,0,0.88)]'
-                  : 'hidden border-white/15 bg-[#121215]/90 shadow-2xl hover:border-white/40 lg:block'
+                  : 'border-white/15 bg-[#121215]/90 shadow-2xl hover:border-white/40'
               }`}
             >
               {/* Layer 1 (Deepest Z): Cinematic Backdrop Image */}
@@ -4559,9 +4601,9 @@ const DeveloperCommandCenter: React.FC<{
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
             {/* Search / Command Filter */}
-            <div className="relative flex items-center">
+            <div className="relative flex min-w-0 flex-1 items-center sm:flex-initial">
               <Terminal className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#E50914]" />
               <input
                 type="text"
@@ -4569,7 +4611,7 @@ const DeveloperCommandCenter: React.FC<{
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="filter --skill (e.g. react, python)"
                 aria-label="Filter technical skills"
-                className="w-56 rounded-lg border border-white/15 bg-black/60 py-1.5 pr-3 pl-8 font-mono text-xs text-white placeholder-[#6b7280] focus:border-[#E50914] focus:outline-none sm:w-64"
+                className="w-full rounded-lg border border-white/15 bg-black/60 py-1.5 pr-3 pl-8 font-mono text-xs text-white placeholder-[#6b7280] focus:border-[#E50914] focus:outline-none sm:w-64"
               />
             </div>
 
@@ -4611,7 +4653,7 @@ const DeveloperCommandCenter: React.FC<{
         {/* Split Command Center Body */}
         <div className="grid lg:grid-cols-12">
           {/* Left Pane: Interactive Skill Modules List */}
-          <div className="max-h-[430px] overflow-y-auto border-b border-white/10 p-3 sm:p-4 lg:col-span-5 lg:border-r lg:border-b-0">
+          <div className="min-w-0 max-h-[250px] overflow-y-auto border-b border-white/10 p-3 sm:p-4 lg:col-span-5 lg:max-h-[430px] lg:border-r lg:border-b-0">
             {filteredSkills.length === 0 ? (
               <div className="flex h-48 flex-col items-center justify-center text-center font-mono text-xs text-[#808080]">
                 <p>No skill modules matching &quot;{query}&quot;</p>
@@ -4675,7 +4717,7 @@ const DeveloperCommandCenter: React.FC<{
           </div>
 
           {/* Right Pane: Live Telemetry Inspector */}
-          <div className="p-5 sm:p-7 lg:col-span-7">
+          <div className="min-w-0 p-4 sm:p-7 lg:col-span-7">
             <AnimatePresence mode="wait">
               {activeSkill && (
                 <motion.div
@@ -4688,7 +4730,7 @@ const DeveloperCommandCenter: React.FC<{
                 >
                   <div>
                     {/* Simulated CLI Output Header */}
-                    <div className="mb-4 rounded-lg border border-white/10 bg-black/60 px-3.5 py-2.5 font-mono text-xs text-[#D4D4D4]">
+                    <div className="mb-4 break-words rounded-lg border border-white/10 bg-black/60 px-3.5 py-2.5 font-mono text-[11px] text-[#D4D4D4] sm:text-xs">
                       <span className="text-[#E50914]">$</span> inspect --module{' '}
                       <span className="text-[#46d369]">
                         &quot;{activeSkill.title}&quot;
@@ -4914,7 +4956,7 @@ export default function App() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="min-h-screen bg-[#141414] text-white"
+      className="min-h-screen overflow-x-clip bg-[#141414] text-white"
     >
       {/* Global Interactive Pond Ripple Canvas */}
       <PondRippleOverlay />
@@ -5049,7 +5091,7 @@ export default function App() {
       <main>
         <section
           id="home"
-          className="relative flex min-h-[84vh] items-end pb-16 pt-28 sm:min-h-[88vh] sm:items-center sm:pb-20 sm:pt-32"
+          className="relative flex min-h-[82vh] items-end pb-12 pt-[37vh] md:min-h-[88vh] md:items-center md:pb-20 md:pt-32"
         >
           {/* Background Visual + 3D Cinematic Red Tunnel + Interactive Dots Portrait */}
           <div className="absolute inset-0 overflow-hidden">
@@ -5146,7 +5188,7 @@ export default function App() {
         {/* ====================================================================
             SINGLE FULL-WIDTH 3D PROJECT CAROUSEL + FULL-WEBSITE CAROUSEL ROWS
            ==================================================================== */}
-        <div className="relative z-20 -mt-10 w-full pb-8 sm:-mt-16">
+        <div className="relative z-20 -mt-4 w-full pb-8 sm:-mt-16">
           <ThreeDProjectShowcase
             items={PROJECTS_DONE}
             onSelectProject={openProjectCinematic}
