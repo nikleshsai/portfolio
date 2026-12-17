@@ -2134,7 +2134,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
           Choose your viewer profile to tailor {PROFILE_INFO.fullName}&apos;s portfolio
         </p>
 
-        <div className="mx-auto grid max-w-2xl grid-cols-3 gap-3 sm:gap-8">
+        <div className="mx-auto grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-5 md:gap-8">
           {roles.map((role, index) => {
             const profile = VISITOR_PROFILES[role];
             const Icon = profile.icon;
@@ -2151,12 +2151,12 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
                 className="group flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] focus-visible:ring-offset-4 focus-visible:ring-offset-[#141414]"
               >
                 <div
-                  className={`relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-md border-2 border-transparent bg-gradient-to-br ${profile.avatarBg} shadow-2xl transition-all duration-200 group-hover:border-white sm:h-36 sm:w-36`}
+                  className={`relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-md border-2 border-transparent bg-gradient-to-br ${profile.avatarBg} shadow-2xl transition-all duration-200 group-hover:border-white sm:h-28 sm:w-28 md:h-36 md:w-36`}
                 >
                   {/* Classic Netflix smiling avatar eyes + icon accent */}
-                  <div className="flex flex-col items-center gap-1.5 text-white sm:gap-2">
-                    <Icon className="h-9 w-9 drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12" />
-                    <div className="flex items-center gap-2.5 opacity-80 sm:gap-3">
+                  <div className="flex flex-col items-center gap-1.5 text-white md:gap-2">
+                    <Icon className="h-8 w-8 drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10 md:h-12 md:w-12" />
+                    <div className="flex items-center gap-2 opacity-80 md:gap-3">
                       <span className="h-1.5 w-1.5 rounded-full bg-white" />
                       <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     </div>
@@ -2164,10 +2164,10 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onSelectProfile }) => {
                   <div className="absolute inset-0 bg-black/10 opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
 
-                <span className="mt-3 text-sm font-medium text-[#B3B3B3] transition-colors group-hover:text-white sm:mt-4 sm:text-lg">
+                <span className="mt-2.5 text-xs font-medium text-[#B3B3B3] transition-colors group-hover:text-white sm:text-base md:mt-4 md:text-lg">
                   {profile.label}
                 </span>
-                <span className="mt-0.5 line-clamp-2 text-[11px] text-[#737373] transition-colors group-hover:text-[#B3B3B3] sm:mt-1 sm:text-xs">
+                <span className="mt-0.5 max-md:line-clamp-2 text-[10px] leading-tight text-[#737373] transition-colors group-hover:text-[#B3B3B3] sm:text-xs md:mt-1">
                   {profile.subtitle}
                 </span>
               </motion.button>
@@ -2233,7 +2233,7 @@ const DetailModal: React.FC<DetailModalProps> = ({ item, onClose }) => {
       aria-modal="true"
       aria-labelledby="modal-project-title"
       style={{ perspective: '1400px' }}
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/85 px-3 py-6 backdrop-blur-md sm:px-6 sm:py-10"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-black/85 px-3 py-4 backdrop-blur-md sm:px-6 sm:py-10"
     >
       {/* Cinematic Red Warp Shockwave on Expansion */}
       <motion.div
@@ -2303,7 +2303,7 @@ const DetailModal: React.FC<DetailModalProps> = ({ item, onClose }) => {
         </div>
 
         {/* Modal Body */}
-        <div className="grid gap-8 p-6 sm:grid-cols-3 sm:p-8">
+        <div className="grid gap-6 p-4 sm:grid-cols-3 sm:gap-8 sm:p-8">
           <div className="space-y-6 sm:col-span-2">
             <div>
               <h3 className="mb-2 text-xs font-bold uppercase tracking-widest text-[#808080]">
@@ -2451,14 +2451,14 @@ const ShowreelModal: React.FC<ShowreelModalProps> = ({
       aria-modal="true"
       aria-label={mode === 'showreel' ? 'Engineering Showreel' : 'About Sai Niklesh VD'}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/85 p-3 backdrop-blur-sm sm:p-4"
     >
       <motion.div
         initial={{ scale: 0.94, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-[#181818] p-6 text-white shadow-2xl ring-1 ring-white/15 sm:p-8"
+        className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-xl bg-[#181818] p-4 text-white shadow-2xl ring-1 ring-white/15 sm:p-8"
       >
         <button
           type="button"
@@ -2680,7 +2680,7 @@ const CertificationsCurvedCarousel: React.FC<
       }
 
       const stageW = stageRef.current?.clientWidth ?? window.innerWidth;
-      const spacing = stageW < 640 ? 175 : stageW < 1024 ? 275 : 340;
+      const spacing = stageW < 640 ? Math.max(152, stageW * 0.46) : stageW < 1024 ? 275 : 340;
       const pos = scrollPosRef.current;
 
       const nearestDot = ((Math.round(pos) % count) + count) % count;
@@ -2754,7 +2754,7 @@ const CertificationsCurvedCarousel: React.FC<
     <section
       id="certifications"
       aria-labelledby="certifications-heading"
-      className="relative scroll-mt-20 overflow-hidden py-12 sm:py-16"
+      className="relative scroll-mt-20 overflow-hidden py-8 sm:py-16"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0]?.clientX ?? null;
       }}
@@ -2779,7 +2779,7 @@ const CertificationsCurvedCarousel: React.FC<
       />
 
       {/* Section Header */}
-      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 sm:px-12">
+      <div className="mx-auto mb-5 flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 sm:mb-6 sm:px-12">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2
             id="certifications-heading"
@@ -2835,7 +2835,7 @@ const CertificationsCurvedCarousel: React.FC<
       {/* 3D Curved Carousel Stage */}
       <div
         ref={stageRef}
-        className="relative mx-auto flex h-[305px] w-full touch-pan-y items-center justify-center sm:h-[385px] md:h-[420px]"
+        className="relative mx-auto flex h-[290px] w-full touch-pan-y items-center justify-center sm:h-[385px] md:h-[420px]"
         style={{ perspective: '1350px' }}
       >
         {items.map((cert, idx) => {
@@ -2870,7 +2870,7 @@ const CertificationsCurvedCarousel: React.FC<
                 transformStyle: 'preserve-3d',
                 willChange: 'transform, opacity',
               }}
-              className={`group absolute w-[235px] cursor-pointer overflow-hidden rounded-xl border bg-[#191919] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[340px] md:w-[400px] ${isCenter
+              className={`group absolute w-[225px] cursor-pointer overflow-hidden rounded-xl border bg-[#191919] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[340px] md:w-[400px] ${isCenter
                 ? 'border-[#E50914]/70 shadow-[0_24px_60px_rgba(0,0,0,0.85)]'
                 : 'border-white/10 hover:border-white/35'
                 }`}
@@ -2908,12 +2908,12 @@ const CertificationsCurvedCarousel: React.FC<
                 </span>
               </div>
 
-              <div className="p-4">
+              <div className="p-3.5 sm:p-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="truncate text-xs font-semibold uppercase tracking-wider text-[#E50914]">
                     {cert.issuer}
                   </p>
-                  <span className="text-[10px] text-[#808080]">
+                  <span className="shrink-0 text-[10px] text-[#808080]">
                     {cert.category}
                   </span>
                 </div>
@@ -2922,7 +2922,7 @@ const CertificationsCurvedCarousel: React.FC<
                 </h3>
 
                 <div className="mt-3 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex min-w-0 flex-wrap gap-1.5">
                     {cert.skills.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
@@ -2932,7 +2932,7 @@ const CertificationsCurvedCarousel: React.FC<
                       </span>
                     ))}
                   </div>
-                  <span className="text-xs font-semibold text-white group-hover:text-[#E50914]">
+                  <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-white group-hover:text-[#E50914]">
                     View →
                   </span>
                 </div>
@@ -2979,9 +2979,9 @@ const CodingJourneyTimeline: React.FC<{
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55 }}
       aria-labelledby="coding-journey-heading"
-      className="mx-auto w-full px-5 py-8 sm:px-12 sm:py-12"
+      className="mx-auto w-full px-4 py-8 sm:px-12 sm:py-12"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 sm:mb-6">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2
             id="coding-journey-heading"
@@ -2996,7 +2996,7 @@ const CodingJourneyTimeline: React.FC<{
       </div>
 
       {/* Interactive Chapter Stepper Rail with gliding layoutId pill */}
-      <div className="relative mb-6 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative mb-6 flex touch-pan-x gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item, idx) => {
           const isActive = idx === activeStep;
           return (
@@ -3056,7 +3056,7 @@ const CodingJourneyTimeline: React.FC<{
               </span>
             </div>
 
-            <div className="flex flex-col justify-between p-6 lg:col-span-7 lg:p-8">
+            <div className="flex flex-col justify-between p-4 sm:p-6 lg:col-span-7 lg:p-8">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#E50914]">
                   {activeItem.subtitle}
@@ -3125,9 +3125,9 @@ const BeyondScreenBento: React.FC<{
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55 }}
       aria-labelledby="beyond-screen-heading"
-      className="mx-auto w-full px-5 py-8 sm:px-12 sm:py-12"
+      className="mx-auto w-full px-4 py-8 sm:px-12 sm:py-12"
     >
-      <div className="mb-6 flex flex-wrap items-baseline gap-3">
+      <div className="mb-5 flex flex-wrap items-baseline gap-3 sm:mb-6">
         <h2
           id="beyond-screen-heading"
           className="text-lg font-bold tracking-wide text-white sm:text-2xl"
@@ -3140,10 +3140,10 @@ const BeyondScreenBento: React.FC<{
         {items.map((item, idx) => {
           const isFeatured = idx === 0;
           const spanClass = isFeatured
-            ? 'lg:col-span-3 lg:row-span-2 min-h-[300px] lg:min-h-[380px]'
+            ? 'lg:col-span-3 lg:row-span-2 min-h-[250px] sm:min-h-[300px] lg:min-h-[380px]'
             : idx === 1
-              ? 'lg:col-span-3 min-h-[210px]'
-              : 'lg:col-span-2 min-h-[210px]';
+              ? 'lg:col-span-3 min-h-[190px] sm:min-h-[210px]'
+              : 'lg:col-span-2 min-h-[190px] sm:min-h-[210px]';
 
           return (
             <motion.article
@@ -3175,7 +3175,7 @@ const BeyondScreenBento: React.FC<{
               {/* Animated shimmer line across top on hover */}
               <span className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#E50914] via-rose-400 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
-              <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
+              <div className="relative z-10 flex h-full flex-col justify-between p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded bg-[#E50914] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                     {item.category}
@@ -3625,7 +3625,7 @@ const CurrentlyExploringRadar: React.FC<{
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.5 }}
       aria-labelledby="currently-exploring-heading"
-      className="mx-auto w-full px-5 py-8 sm:px-12 sm:py-12"
+      className="mx-auto w-full px-4 py-8 sm:px-12 sm:py-12"
     >
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-3">
@@ -3881,7 +3881,7 @@ const ThreeDProjectShowcase: React.FC<{
       }
 
       const vw = stageRef.current?.clientWidth ?? window.innerWidth;
-      const radiusX = vw < 640 ? vw * 0.36 : Math.min(vw * 0.34, 460);
+      const radiusX = vw < 640 ? vw * 0.34 : Math.min(vw * 0.34, 460);
       const pos = orbitPosRef.current;
       const t = timestamp / 1000;
 
@@ -3952,7 +3952,7 @@ const ThreeDProjectShowcase: React.FC<{
       }}
     >
       {/* Full-Width Section Header */}
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-12">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3 px-4 sm:gap-4 sm:px-12">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2
             id="projects-3d-heading"
@@ -4056,7 +4056,7 @@ const ThreeDProjectShowcase: React.FC<{
                 backfaceVisibility: 'hidden',
                 willChange: 'transform, opacity',
               }}
-              className={`group absolute w-[235px] cursor-pointer overflow-hidden rounded-xl border bg-[#181818] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[300px] md:w-[325px] ${isCenter
+              className={`group absolute w-[224px] cursor-pointer overflow-hidden rounded-xl border bg-[#181818] shadow-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:w-[300px] md:w-[325px] ${isCenter
                 ? 'border-[#E50914]/80 shadow-[0_24px_70px_rgba(229,9,20,0.28)]'
                 : 'border-white/15 hover:border-white/45'
                 }`}
@@ -4077,7 +4077,7 @@ const ThreeDProjectShowcase: React.FC<{
                 </span>
               </div>
 
-              <div className="p-4">
+              <div className="p-3.5 sm:p-4">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="truncate text-base font-bold text-white sm:text-lg">
                     {item.title}
@@ -4091,7 +4091,7 @@ const ThreeDProjectShowcase: React.FC<{
                 </p>
 
                 <div className="mt-3 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex min-w-0 flex-wrap gap-1">
                     {item.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
@@ -4101,7 +4101,7 @@ const ThreeDProjectShowcase: React.FC<{
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded bg-white px-2.5 py-1 text-[11px] font-bold text-black transition-colors group-hover:bg-[#E50914] group-hover:text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded bg-white px-2.5 py-1 text-[11px] font-bold text-black transition-colors group-hover:bg-[#E50914] group-hover:text-white">
                     <Play className="h-3 w-3 fill-current" />
                     {isCenter ? 'View Project' : 'Focus'}
                   </span>
@@ -4113,7 +4113,7 @@ const ThreeDProjectShowcase: React.FC<{
       </div>
 
       {/* Interactive Quick Project Selector Pills */}
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-2 px-4">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 px-4 sm:gap-2">
         {items.map((item, idx) => {
           const selected = idx === activeIdx;
           return (
@@ -4121,7 +4121,7 @@ const ThreeDProjectShowcase: React.FC<{
               key={item.id}
               type="button"
               onClick={() => focusIndex(idx)}
-              className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] ${selected
+              className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:px-3.5 sm:text-xs ${selected
                 ? 'border-[#E50914] bg-[#E50914] text-white shadow-lg shadow-[#E50914]/35'
                 : 'border-white/15 bg-[#1b1b1b] text-[#B3B3B3] hover:border-white/40 hover:text-white'
                 }`}
@@ -4199,7 +4199,7 @@ const ExperienceDepthShowcase: React.FC<{
       id="experience"
       aria-labelledby="experience-depth-heading"
       style={{ perspective: '1600px' }}
-      className="relative w-full scroll-mt-20 overflow-hidden px-5 py-8 sm:px-12 sm:py-10"
+      className="relative w-full scroll-mt-20 overflow-hidden px-4 py-8 sm:px-12 sm:py-10"
     >
       {/* Volumetric Cinematic Crimson Floor & Depth Spotlight */}
       <motion.div
@@ -4284,7 +4284,7 @@ const ExperienceDepthShowcase: React.FC<{
           }
           touchStartX.current = null;
         }}
-        className="relative z-10 flex min-h-[385px] w-full touch-pan-y items-center justify-center py-2 sm:min-h-[405px]"
+        className="relative z-10 flex min-h-[425px] w-full touch-pan-y items-center justify-center py-2 sm:min-h-[405px]"
       >
         {/* Subtle 3D Perspective Stage Floor Grid */}
         <div
@@ -4320,8 +4320,8 @@ const ExperienceDepthShowcase: React.FC<{
                 ? -285
                 : 285
               : isLeftWing
-                ? -20
-                : 20;
+                ? -14
+                : 14;
           const targetY = isFocused ? pointerTilt.y * -3 : isDesktopDepth ? 12 : 10;
           const targetZ = isFocused ? 55 : isDesktopDepth ? -130 : -90;
           const targetScale = isFocused ? 1 : isDesktopDepth ? 0.78 : 0.9;
@@ -4468,7 +4468,7 @@ const ExperienceDepthShowcase: React.FC<{
                   className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5"
                   style={{ transform: 'translateZ(26px)' }}
                 >
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex min-w-0 flex-wrap gap-1">
                     {item.tools.slice(0, 3).map((tool) => (
                       <span
                         key={tool}
@@ -4479,7 +4479,7 @@ const ExperienceDepthShowcase: React.FC<{
                     ))}
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition-all ${
+                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-bold transition-all ${
                       isFocused
                         ? 'bg-[#E50914] text-white shadow-lg shadow-[#E50914]/35 group-hover:bg-white group-hover:text-black'
                         : 'text-white'
@@ -4573,7 +4573,7 @@ const DeveloperCommandCenter: React.FC<{
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55 }}
       aria-labelledby="dev-command-heading"
-      className="w-full scroll-mt-20 px-5 py-10 sm:px-12 sm:py-14"
+      className="w-full scroll-mt-20 px-4 py-8 sm:px-12 sm:py-14"
     >
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-3">
@@ -4589,14 +4589,14 @@ const DeveloperCommandCenter: React.FC<{
       {/* Command Center Glass Terminal Window */}
       <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0e0f12]/90 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-xl">
         {/* Terminal Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#16171c]/95 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#16171c]/95 px-3.5 py-3 sm:gap-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
               <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
               <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
               <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
             </div>
-            <span className="font-mono text-xs text-[#A3A3A3]">
+            <span className="truncate font-mono text-[11px] text-[#A3A3A3] sm:text-xs">
               sai-niklesh@dev-cmd:~/skills
             </span>
           </div>
@@ -4653,7 +4653,7 @@ const DeveloperCommandCenter: React.FC<{
         {/* Split Command Center Body */}
         <div className="grid lg:grid-cols-12">
           {/* Left Pane: Interactive Skill Modules List */}
-          <div className="min-w-0 max-h-[250px] overflow-y-auto border-b border-white/10 p-3 sm:p-4 lg:col-span-5 lg:max-h-[430px] lg:border-r lg:border-b-0">
+          <div className="min-w-0 max-h-[230px] overflow-y-auto border-b border-white/10 p-3 sm:p-4 md:max-h-[430px] lg:col-span-5 lg:border-r lg:border-b-0">
             {filteredSkills.length === 0 ? (
               <div className="flex h-48 flex-col items-center justify-center text-center font-mono text-xs text-[#808080]">
                 <p>No skill modules matching &quot;{query}&quot;</p>
@@ -4812,7 +4812,7 @@ const DeveloperCommandCenter: React.FC<{
                     <button
                       type="button"
                       onClick={() => onSelect(activeSkill)}
-                      className="inline-flex items-center gap-2 rounded-md bg-[#E50914] px-4 py-2 text-xs font-bold text-white shadow-lg transition-colors hover:bg-[#b80710] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#E50914] px-4 py-2 text-xs font-bold text-white shadow-lg transition-colors hover:bg-[#b80710] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
                     >
                       <Terminal className="h-3.5 w-3.5" />
                       Open Full Skill Modal
@@ -4978,9 +4978,9 @@ export default function App() {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:h-18 sm:px-12"
+          className="mx-auto flex h-16 w-full items-center justify-between gap-2 px-4 sm:h-18 sm:px-12"
         >
-          <div className="flex items-center gap-6 lg:gap-10">
+          <div className="flex min-w-0 items-center gap-6 lg:gap-10">
             <a
               href="#home"
               className="text-2xl font-black tracking-wider text-[#E50914] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:text-3xl"
@@ -5024,7 +5024,7 @@ export default function App() {
             </ul>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {/* Switch Visitor Profile Button */}
             <button
               type="button"
@@ -5065,15 +5065,22 @@ export default function App() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-white/10 bg-[#141414]/98 px-5 py-4 md:hidden"
+              className="overflow-hidden border-t border-white/10 bg-[#141414]/98 px-4 py-4 backdrop-blur-xl md:hidden"
             >
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2">
                 {navLinks.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block py-1.5 text-base font-medium text-[#E5E5E5] hover:text-white"
+                      onClick={() => {
+                        setActiveNav(link.label);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                        activeNav === link.label
+                          ? 'bg-[#E50914]/20 text-white'
+                          : 'text-[#E5E5E5] hover:bg-white/5 hover:text-white'
+                      }`}
                     >
                       {link.label}
                     </a>
@@ -5111,11 +5118,11 @@ export default function App() {
             <HeroDotsPortrait imageSrc={PORTRAIT_IMAGE_URL} />
 
             {/* Netflix Vignette Gradients */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/82 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/40 via-transparent to-[#141414] md:bg-gradient-to-r md:from-[#141414] md:via-[#141414]/82 md:to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-[#141414]/70" />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-5 sm:px-12">
+          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-12">
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -5154,15 +5161,15 @@ export default function App() {
               </p>
 
               {/* Hero Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-7 md:gap-3.5">
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setHeroModalMode('showreel')}
-                  className="inline-flex items-center gap-2.5 rounded-md bg-white px-6 py-3 text-sm font-bold text-black shadow-[0_0_24px_rgba(255,255,255,0.22)] transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:px-7 sm:text-base"
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-bold text-black shadow-[0_0_24px_rgba(255,255,255,0.22)] transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:px-7 sm:py-3 sm:text-base"
                 >
-                  <Play className="h-5 w-5 fill-black" />
+                  <Play className="h-4 w-4 fill-black sm:h-5 sm:w-5" />
                   Play Showreel
                 </motion.button>
 
@@ -5171,9 +5178,9 @@ export default function App() {
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setHeroModalMode('bio')}
-                  className="inline-flex items-center gap-2.5 rounded-md bg-neutral-500/45 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-neutral-500/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:px-7 sm:text-base"
+                  className="inline-flex items-center gap-2 rounded-md bg-neutral-500/45 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-neutral-500/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E50914] sm:px-7 sm:py-3 sm:text-base"
                 >
-                  <Info className="h-5 w-5" />
+                  <Info className="h-4 w-4 sm:h-5 sm:w-5" />
                   More Info
                 </motion.button>
               </div>
@@ -5237,7 +5244,7 @@ export default function App() {
          ==================================================================== */}
       <footer
         id="contact"
-        className="mt-8 border-t border-white/10 bg-[#0d0d0d] px-5 py-14 text-[#808080] sm:px-12"
+        className="mt-8 border-t border-white/10 bg-[#0d0d0d] px-4 py-10 text-[#808080] sm:px-12 sm:py-14"
       >
         <div className="mx-auto max-w-5xl">
           {/* Season CTA Banner */}
@@ -5246,7 +5253,7 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55 }}
-            className="mb-12 flex flex-col items-start justify-between gap-6 rounded-xl border border-white/10 bg-gradient-to-r from-[#1c1c1c] via-[#191414] to-[#260b0e] p-6 shadow-2xl sm:flex-row sm:items-center sm:p-8"
+            className="mb-10 flex flex-col items-start justify-between gap-5 rounded-xl border border-white/10 bg-gradient-to-r from-[#1c1c1c] via-[#191414] to-[#260b0e] p-5 shadow-2xl sm:mb-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8"
           >
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#E50914]">
@@ -5266,7 +5273,7 @@ export default function App() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               href={`mailto:${PROFILE_INFO.email}?subject=Let's%20Start%20a%20New%20Season%20-%20Portfolio%20Inquiry`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#E50914] px-6 py-3 text-sm font-bold text-white shadow-[0_0_25px_rgba(229,9,20,0.45)] transition-colors hover:bg-[#b80710] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-[#E50914] px-6 py-3 text-sm font-bold text-white shadow-[0_0_25px_rgba(229,9,20,0.45)] transition-colors hover:bg-[#b80710] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
             >
               <Mail className="h-4 w-4" />
               Start Conversation
